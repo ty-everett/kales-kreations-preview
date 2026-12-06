@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'self' blob:; img-src 'self' blob:; font-src blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#f7f1e8">
+  <title>Kale’s Kreations · Private studio preview</title>
+  <link rel="stylesheet" href="./gate.css">
+  <script src="./unlock.js" type="module"></script>
+</head>
+<body>
+  <main class="gate">
+    <div class="gate-content">
+      <span class="gate-mark" aria-hidden="true">✳</span>
+      <p class="gate-kicker">Private studio preview</p>
+      <h1>Kale’s<br><em>Kreations</em></h1>
+      <p class="gate-intro">Enter the preview password to see the gallery.</p>
+      <form id="unlock">
+        <label for="password">Preview password</label>
+        <input id="password" type="password" autocomplete="current-password" required spellcheck="false" autocapitalize="none">
+        <button type="submit">Open the preview <span aria-hidden="true">↗</span></button>
+        <p id="unlock-status" role="status"></p>
+        <p id="unlock-error" role="alert"></p>
+      </form>
+      <noscript><p>Enable JavaScript in your browser to open the preview.</p></noscript>
+    </div>
+    <div class="gate-illustration" aria-hidden="true">
+      <span class="gate-block"></span><span class="gate-sun"></span><span class="gate-stem"></span><span class="gate-leaf"></span>
+    </div>
+  </main>
+</body>
+</html>

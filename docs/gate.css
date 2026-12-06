@@ -1,0 +1,33 @@
+:root { color-scheme: light; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: #f7f1e8; color: #2d1a29; font: 1rem/1.5 system-ui, sans-serif; }
+.gate { min-height: 100svh; display: grid; place-items: center; gap: 3rem; padding: clamp(1.25rem, 5.5vw, 6rem); }
+.gate-content { width: min(100%, 30rem); padding-block: 1rem; }
+.gate-mark { display: grid; place-items: center; width: 2.75rem; aspect-ratio: 1; border: 1px solid #c8d079; border-radius: 50%; background: #e5eb9e; font-size: 1.6rem; }
+.gate-kicker { margin: 1.4rem 0 .85rem; color: #5e4b56; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.gate h1 { margin: 0; font: 400 clamp(3rem, 10vw, 6.95rem)/.81 Georgia, serif; letter-spacing: -.087em; }
+.gate h1 em { color: #93436c; font-weight: 400; }
+.gate-intro { margin: 1.5rem 0; color: #5e4b56; }
+.gate form { display: grid; max-width: 25rem; gap: .6rem; }
+.gate label { font-size: .86rem; font-weight: 650; }
+.gate input, .gate button { min-height: 3.15rem; padding: .55rem .8rem; border: 1px solid #957e8b; border-radius: .15rem; font: inherit; }
+.gate input { width: 100%; background: #fffdf9; color: #2d1a29; }
+.gate input[aria-invalid="true"] { border-color: #9b2441; }
+.gate button { display: flex; justify-content: space-between; align-items: center; background: #332030; border-color: #332030; color: white; font-weight: 650; text-align: left; cursor: pointer; }
+.gate button:enabled:hover { background: #513347; }
+.gate button:disabled { cursor: wait; }
+.gate :focus-visible { outline: 2px solid #793257; outline-offset: 4px; }
+.gate p[role] { margin: 0; font-size: .88rem; }
+.gate p[role]:empty { display: none; }
+#unlock-error { color: #862b46; }
+.gate-illustration { display: none; }
+@media (min-width: 52rem) {
+  .gate { grid-template-columns: minmax(0, 1fr) minmax(0, .91fr); max-width: 86rem; margin-inline: auto; }
+  .gate h1 { font-size: clamp(4rem, 7vw, 6.95rem); }
+  .gate-illustration { display: block; position: relative; width: min(100%, 34rem); aspect-ratio: .9; overflow: hidden; border: .85rem solid #eee0e5; background: #e6d1d7; outline: 1px solid #cbb7c0; }
+  .gate-illustration span { position: absolute; display: block; }
+  .gate-block { width: 68%; height: 67%; right: 10%; top: 13%; background: #a270a1; transform: rotate(-9deg); border-radius: 47% 45% 2% 4%; }
+  .gate-sun { width: 31%; aspect-ratio: 1; top: 23%; right: 17%; border-radius: 47% 53% 53% 47%; background: #e99b56; }
+  .gate-stem { width: 57%; height: 38%; transform: rotate(-12deg); left: -7%; bottom: 0; border-radius: 66% 43% 27% 18%; background: #74804e; }
+  .gate-leaf { width: 41%; height: 17%; transform: rotate(-23deg); left: 18%; bottom: 22%; border-radius: 79% 22% 65% 32%; background: #dee783; }
+}
