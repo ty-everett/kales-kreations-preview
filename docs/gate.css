@@ -16,9 +16,8 @@
 
 :root {
   --forest: #172f25;
-  --paper: #f6ecd8;
-  --gold: #f2df5d;
-  --petal: #ffc0b6;
+  --paper: #f8f2ef;
+  --petal: #f6c9db;
   color-scheme: dark;
 }
 
@@ -28,13 +27,13 @@ body { margin: 0; color: var(--paper); background: var(--forest); font: 1rem/1.5
 .gate-content { min-width: 0; width: min(100%, 42rem); margin: clamp(1rem, 4svh, 3rem) auto auto; padding: clamp(1rem, 5.6vw, 6rem); }
 .gate-intro { max-width: 24ch; margin: 1.2rem 0 1.8rem; color: var(--paper); font-size: clamp(1rem, 1.6vw, 1.3rem); }
 .gate h1 { margin: 0; font: 400 clamp(min(4.15rem, 19vw), calc(2.5rem + 5vw), 8.5rem)/.78 "Caveat Brush", "Marker Felt", cursive; letter-spacing: -.055em; }
-.gate h1 span { display: block; color: var(--gold); padding-bottom: .12em; }
+.gate h1 span { display: block; color: var(--petal); padding-bottom: .12em; }
 .gate form { display: grid; max-width: 23rem; gap: .55rem; }
 .gate label { font-size: .94rem; font-weight: 650; }
 .gate input, .gate button { min-width: 0; min-height: 3.15rem; padding: .55rem .9rem; border: 1px solid #92a596; border-radius: .15rem; font: inherit; }
 .gate input { width: 100%; color: var(--paper); background: #263e32; }
 .gate input[aria-invalid="true"] { border-color: var(--petal); }
-.gate button { display: flex; justify-content: space-between; align-items: center; color: var(--forest); background: var(--gold); border-color: var(--gold); font-weight: 700; text-align: left; cursor: pointer; }
+.gate button { display: flex; justify-content: space-between; align-items: center; color: var(--forest); background: var(--petal); border-color: var(--petal); font-weight: 700; text-align: left; cursor: pointer; }
 .gate button:enabled:hover { background: var(--paper); border-color: var(--paper); }
 .gate button:disabled { cursor: wait; }
 .gate :focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
@@ -44,7 +43,7 @@ body { margin: 0; color: var(--paper); background: var(--forest); font: 1rem/1.5
 .gate-illustration {
   position: relative; isolation: isolate; overflow: hidden;
   display: grid; place-items: center; height: clamp(9rem, 45vw, 19rem);
-  color: #173e34; background: #ebce51;
+  color: #173e34; background: #c2d6c5;
 }
 .gate-illustration::before, .gate-illustration::after {
   content: ""; position: absolute; z-index: -1; width: 90%; height: 140%;
