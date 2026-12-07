@@ -30,9 +30,11 @@ body { margin: 0; color: var(--paper); background: var(--forest); font: 1rem/1.5
 .gate h1 span { display: block; color: var(--petal); padding-bottom: .12em; }
 .gate form { display: grid; max-width: 23rem; gap: .55rem; }
 .gate label { font-size: .94rem; font-weight: 650; }
-.gate input, .gate button { min-width: 0; min-height: 3.15rem; padding: .55rem .9rem; border: 1px solid #92a596; border-radius: .15rem; font: inherit; }
-.gate input { width: 100%; color: var(--paper); background: #263e32; }
+.gate input[type="password"], .gate button { min-width: 0; min-height: 3.15rem; padding: .55rem .9rem; border: 1px solid #92a596; border-radius: .15rem; font: inherit; }
+.gate input[type="password"] { width: 100%; color: var(--paper); background: #263e32; }
 .gate input[aria-invalid="true"] { border-color: var(--petal); }
+.gate .remember { display: flex; align-items: center; gap: .65rem; min-height: 2.75rem; cursor: pointer; }
+.remember input { flex: none; width: 1.2rem; height: 1.2rem; margin: 0; accent-color: var(--petal); }
 .gate button { display: flex; justify-content: space-between; align-items: center; color: var(--forest); background: var(--petal); border-color: var(--petal); font-weight: 700; text-align: left; cursor: pointer; }
 .gate button:enabled:hover { background: var(--paper); border-color: var(--paper); }
 .gate button:disabled { cursor: wait; }

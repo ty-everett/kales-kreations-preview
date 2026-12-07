@@ -9,8 +9,8 @@
   <meta name="theme-color" content="#172f25">
   <title>Kale’s Kreations · Private studio preview</title>
   <link rel="icon" type="image/png" href="./studio-icon.png">
-  <link rel="stylesheet" href="./gate.css">
-  <script src="./unlock.js" type="module"></script>
+  <link rel="stylesheet" href="./gate.css?v=2">
+  <script src="./unlock.js?v=2" type="module"></script>
 </head>
 <body>
   <main class="gate">
@@ -20,7 +20,8 @@
       <p class="gate-intro">A private showing of paintings and pottery.</p>
       <form id="unlock">
         <label for="password">Preview password</label>
-        <input id="password" aria-describedby="unlock-error" type="password" autocomplete="current-password" required spellcheck="false" autocapitalize="none">
+        <input id="password" name="password" aria-describedby="unlock-error" type="password" autocomplete="current-password" required spellcheck="false" autocapitalize="none">
+        <label class="remember"><input id="remember" type="checkbox"> Keep unlocked on this device</label>
         <button type="submit">Open the studio <span aria-hidden="true">↗</span></button>
         <p id="unlock-status" role="status"></p>
         <p id="unlock-error" role="alert"></p>
