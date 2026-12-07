@@ -1,6 +1,5 @@
 const form = document.querySelector('#unlock');
 const password = document.querySelector('#password');
-const remember = document.querySelector('#remember');
 const status = document.querySelector('#unlock-status');
 const error = document.querySelector('#unlock-error');
 const submit = form.querySelector('button');
@@ -189,16 +188,10 @@ form.addEventListener('submit', async (event) => {
   }
   let notice = '';
   try {
-    if (remember?.checked) {
-      await deviceAccess('readwrite', store => store.put({ salt, key }, 'gallery'));
-      savedOnDevice = true;
-    } else if (savedOnDevice) {
-      await forgetDevice();
-    }
+    await deviceAccess('readwrite', store => store.put({ salt, key }, 'gallery'));
+    savedOnDevice = true;
   } catch {
-    notice = savedOnDevice
-      ? 'This browser couldn’t clear saved access. You can try again with Lock preview.'
-      : 'This browser couldn’t save access. You can still view the gallery.';
+    notice = 'This browser couldn’t save access. You can still view the gallery.';
   }
   await reveal(gallery, notice);
   if (!form.isConnected) password.value = '';
