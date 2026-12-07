@@ -54,9 +54,10 @@ async function showGallery(bundle) {
   const galleryScript = URL.createObjectURL(new Blob([bundle.js], {type: 'text/javascript'}));
   await import(galleryScript);
   URL.revokeObjectURL(galleryScript);
-  const destination = document.getElementById(location.hash.slice(1)) ?? document.querySelector('main');
-  destination.focus({preventScroll: true});
-  destination.scrollIntoView();
+  const destination = document.getElementById(location.hash.slice(1));
+  (destination ?? document.querySelector('main')).focus({preventScroll: true});
+  if (destination) destination.scrollIntoView();
+  else window.scrollTo(0, 0);
 }
 
 let encrypted;

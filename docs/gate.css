@@ -24,14 +24,14 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; color: var(--paper); background: var(--forest); font: 1rem/1.5 "Bricolage Grotesque", system-ui, sans-serif; }
-.gate { min-height: 100svh; display: grid; grid-template-rows: auto 1fr; }
-.gate-content { width: min(100%, 42rem); margin: auto; padding: clamp(1.6rem, 5.6vw, 6rem); }
-.gate-kicker { margin: 0 0 .95rem; color: var(--paper); font-size: .97rem; font-weight: 650; }
-.gate h1 { margin: 0 0 1.75rem; font: 400 clamp(4.15rem, 14vw, 8.5rem)/.78 "Caveat Brush", "Marker Felt", cursive; letter-spacing: -.055em; }
+.gate { min-height: 100svh; display: grid; grid-template: auto 1fr / minmax(0, 1fr); }
+.gate-content { min-width: 0; width: min(100%, 42rem); margin: clamp(1rem, 4svh, 3rem) auto auto; padding: clamp(1rem, 5.6vw, 6rem); }
+.gate-intro { max-width: 24ch; margin: 1.2rem 0 1.8rem; color: var(--paper); font-size: clamp(1rem, 1.6vw, 1.3rem); }
+.gate h1 { margin: 0; font: 400 clamp(min(4.15rem, 19vw), calc(2.5rem + 5vw), 8.5rem)/.78 "Caveat Brush", "Marker Felt", cursive; letter-spacing: -.055em; }
 .gate h1 span { display: block; color: var(--gold); padding-bottom: .12em; }
 .gate form { display: grid; max-width: 23rem; gap: .55rem; }
 .gate label { font-size: .94rem; font-weight: 650; }
-.gate input, .gate button { min-height: 3.15rem; padding: .55rem .9rem; border: 1px solid #92a596; border-radius: .15rem; font: inherit; }
+.gate input, .gate button { min-width: 0; min-height: 3.15rem; padding: .55rem .9rem; border: 1px solid #92a596; border-radius: .15rem; font: inherit; }
 .gate input { width: 100%; color: var(--paper); background: #263e32; }
 .gate input[aria-invalid="true"] { border-color: var(--petal); }
 .gate button { display: flex; justify-content: space-between; align-items: center; color: var(--forest); background: var(--gold); border-color: var(--gold); font-weight: 700; text-align: left; cursor: pointer; }
@@ -42,15 +42,32 @@ body { margin: 0; color: var(--paper); background: var(--forest); font: 1rem/1.5
 .gate p[role]:empty { display: none; }
 #unlock-error { color: var(--petal); }
 .gate-illustration {
-  min-height: clamp(8rem, 32vw, 17rem);
-  background:
-    repeating-conic-gradient(from 5deg at 55% 58%, transparent 0 2deg, rgb(13 27 25 / .12) 2deg 3.2deg, transparent 3.2deg 4.7deg),
-    repeating-radial-gradient(ellipse at 55% 58%, #375f62 0 .95%, #355c46 1.55% 3.75%, #1c433b 4.1% 5.2%, #f0d751 5.5% 9.7%);
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; place-items: center; height: clamp(9rem, 45vw, 19rem);
+  color: #173e34; background: #ebce51;
+}
+.gate-illustration::before, .gate-illustration::after {
+  content: ""; position: absolute; z-index: -1; width: 90%; height: 140%;
+  border-radius: 45% 60% 47% 58%; transform: rotate(-28deg);
+}
+.gate-illustration::before {
+  background: #f4aac0; top: -74%; right: -35%;
+  box-shadow: -.6rem .4rem 0 #a34f6c;
+}
+.gate-illustration::after {
+  background: #97b885; bottom: -85%; left: -20%;
+  box-shadow: .55rem -.4rem 0 #557952;
+}
+.gate-illustration span {
+  font: 400 clamp(12rem, 52vw, 23rem)/.6 "Caveat Brush", "Marker Felt", cursive;
+  transform: rotate(-13deg) translateY(-.01em);
+  text-shadow: -.026em .016em 0 #679386;
 }
 
-@media (min-width: 52rem) {
-  .gate { grid-template: minmax(0, 1fr) / minmax(0, .87fr) minmax(0, 1.13fr); }
-  .gate-content { grid-column: 1; grid-row: 1; }
-  .gate-illustration { grid-column: 2; grid-row: 1; }
-  .gate h1 { font-size: clamp(5rem, 9.4vw, 9.9rem); }
+@media (min-width: 46rem) {
+  .gate { grid-template: 1fr / minmax(0, 1fr) minmax(0, 1fr); }
+  .gate-content { margin: auto; grid-column: 1; grid-row: 1; }
+  .gate-illustration { grid-column: 2; grid-row: 1; height: 100%; min-height: 100svh; }
+  .gate-illustration span { font-size: min(56vw, 82svh); }
+  .gate h1 { font-size: clamp(4.4rem, 8.75vw, 9.9rem); }
 }

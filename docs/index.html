@@ -14,13 +14,13 @@
 </head>
 <body>
   <main class="gate">
-    <div class="gate-illustration" aria-hidden="true"></div>
+    <div class="gate-illustration" aria-hidden="true"><span>K</span></div>
     <div class="gate-content">
-      <p class="gate-kicker">Private studio preview</p>
       <h1>Kale’s <span>Kreations</span></h1>
+      <p class="gate-intro">A private showing of paintings and pottery.</p>
       <form id="unlock">
         <label for="password">Preview password</label>
-        <input id="password" type="password" autocomplete="current-password" required spellcheck="false" autocapitalize="none">
+        <input id="password" aria-describedby="unlock-error" type="password" autocomplete="current-password" required spellcheck="false" autocapitalize="none">
         <button type="submit">Open the studio <span aria-hidden="true">↗</span></button>
         <p id="unlock-status" role="status"></p>
         <p id="unlock-error" role="alert"></p>
